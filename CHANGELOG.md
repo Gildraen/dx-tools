@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Gildraen/dx-tools/compare/0.2.0...0.3.0) (2026-12-13)
+
+
+### Features
+
+* add dx-tools development container ([#25](https://github.com/Gildraen/dx-tools/issues/25)) ([d204b8d](https://github.com/Gildraen/dx-tools/commit/d204b8de749306bb8ff3d62d4d71f8b889882f8b))
+
 ## [0.2.0](https://github.com/Gildraen/dx-tools/compare/0.1.0...0.2.0) (2026-11-21)
 
 
