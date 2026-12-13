@@ -1,0 +1,11 @@
+{
+  "name": "dx-tools",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/gildraen/dx/dx:1.4.0": {}
+  },
+  "remoteUser": "vscode",
+  "remoteEnv": {
+    "PATH": "${containerWorkspaceFolder}/bin:${containerEnv:PATH}"
+  }
+}
