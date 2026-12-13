@@ -4,6 +4,7 @@
   "features": {
     "ghcr.io/gildraen/dx/dx:1.4.0": {}
   },
+  "initializeCommand": "git submodule update --init --recursive",
   "remoteUser": "vscode",
   "remoteEnv": {
     "DX_AGENTS_HOME": "${containerWorkspaceFolder}/.devcontainer/components/agents",
