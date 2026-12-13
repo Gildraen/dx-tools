@@ -25,19 +25,17 @@ includes:
   dx: /path/to/dx-tools/taskfiles/base.yml
 ```
 
-For a remote include, use a direct HTTP URL with the commit SHA in its path
-and the full release tag in a trailing comment:
+For a remote include, use the shared Taskfile from the main branch:
 
 ```yaml
 version: '3'
 includes:
-  dx: https://github.com/Gildraen/dx-tools/raw/<commit-sha>/taskfiles/base.yml # <full-semver-tag>
+  dx: https://github.com/Gildraen/dx-tools/raw/main/taskfiles/base.yml
 ```
 
-Use a Task release that supports native HTTP remote includes and allow
-`github.com` in Task's trusted hosts (`TASK_REMOTE_TRUSTED_HOSTS=github.com`).
-The URL SHA pins the file revision; the trailing tag records the release for
-version tracking. Automated Renovate updates require a matching configuration.
+Use a Go Task release that supports HTTP remote includes and allow `github.com`
+in Task's trusted hosts (`TASK_REMOTE_TRUSTED_HOSTS=github.com`). Automated
+dependency updates are configured through the shared Renovate preset.
 
 `task dx:doctor` prints the selected home and checks directory existence
 offline. It does not check authentication, Docker, or installation contents.
@@ -79,16 +77,9 @@ doctor test checks success when `/opt/dx` exists and failure when it is absent.
 
 ## Releases
 
-After `validate` succeeds on a push to `main`, the separate `release-please.yml`
-workflow waits for that run and calls the shared Release Please workflow. It
-opens or updates a release PR from Conventional Commits. Merge it to create a GitHub Release and
-a stable tag without `v`; the historical `v` tags remain unchanged. Release
-Please starts from the current tag and increments the manifest and `version.txt`
-together. The release job calls the shared Release Please workflow from
-`Gildraen/ci-workflows`, pinned to commit
-`495bb9b377719414123af8c329b02aeff58ab440` (future tag `0.2.0`). Publish that
-ci-workflows release before merging this PR. The Renovate pin tracks preset
-`0.2.0`, which must also be published before this PR is merged.
+After `validate` succeeds on a push to `main`, `release-please.yml` calls the
+shared Release Please workflow. It opens or updates a release PR from
+repository changes; merging that PR publishes a GitHub Release.
 
 Install the Release Please GitHub App on this repository with Contents, Issues,
 and Pull requests write permissions. Configure repository variable
