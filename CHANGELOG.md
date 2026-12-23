@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/Gildraen/dx-tools/compare/0.3.0...0.3.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* ignore local devcontainer GitHub config ([#31](https://github.com/Gildraen/dx-tools/issues/31)) ([b53869e](https://github.com/Gildraen/dx-tools/commit/b53869e2e43e74cafe43bbe588980945e2a5ca55))
+
 ## [0.3.0](https://github.com/Gildraen/dx-tools/compare/0.2.0...0.3.0) (2026-12-13)
 
 
